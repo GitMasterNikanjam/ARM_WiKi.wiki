@@ -1,5 +1,4 @@
-# GPIO as Output/Input     
-## Configuration   
+## Configuration GPIO as Output 
 ```   
 GPIO output level        Low/High    
 GPIO mode:               Push Pull/Open Drain   
@@ -7,9 +6,20 @@ GPIO Pull-up/Pull-down:  no pull-up no pull-down/pull-up/pull-down
 Maximum output speed:    Low/Medium/High/Very High    
 User Label     
 ```
+## Configuration GPIO as Input
+```
+GPIO mode:               Input mode/
+GPIO Pull-up/Pull-down:  no pull-up no pull-down/pull-up/pull-down 
+User Label
+```
 ## Important Defines and functions:
-```C++        
-
+```C++     
+   
+typedef enum
+{
+  GPIO_PIN_RESET = 0,
+  GPIO_PIN_SET
+}GPIO_PinState;
 // GPIO_pins_define GPIO pins define
 
 #define GPIO_PIN_0                 ((uint16_t)0x0001)  /* Pin 0 selected    */    
@@ -36,6 +46,10 @@ void HAL_GPIO_WritePin(GPIO_TypeDef* GPIOx, uint16_t GPIO_Pin, GPIO_PinState Pin
 void HAL_GPIO_TogglePin(GPIO_TypeDef* GPIOx, uint16_t GPIO_Pin);
 HAL_StatusTypeDef HAL_GPIO_LockPin(GPIO_TypeDef* GPIOx, uint16_t GPIO_Pin);
 
+// GPIOx: GPIOA/GPIOB/GPIOC/ ...
+// GPIO_Pin: GPIO_PIN_0/GPIO_PIN_1/ ...
+// PinState: 0/1/GPIO_PIN_RESET/GPIO_PIN_SET
+// HAL_GPIO_LockPin(): It's used to lock the configuration of a specific GPIO pin. Once a pin is locked, it can't be modified until it's explicitly unlocked.
 ```
 
 # GPIO as input
