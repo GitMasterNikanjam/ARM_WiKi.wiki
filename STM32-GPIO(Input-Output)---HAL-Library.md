@@ -51,5 +51,3 @@ HAL_StatusTypeDef HAL_GPIO_LockPin(GPIO_TypeDef* GPIOx, uint16_t GPIO_Pin);
 // PinState: 0/1/GPIO_PIN_RESET/GPIO_PIN_SET
 // HAL_GPIO_LockPin(): It's used to lock the configuration of a specific GPIO pin. Once a pin is locked, it can't be modified until it's explicitly unlocked.
 ```
-
-# GPIO as input
