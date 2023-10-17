@@ -1,4 +1,3 @@
 Welcome to the ARM_utility wiki!
 
-This Wiki is guideline to programming for ARM microcontroller. HAL and LL Library for STM32 microcontrollers are introduced and Show hot to work with them.
-Also there are some information for doing projects, such as Reading RC Signal, control servo motor, use LCD and ... .
+This wiki serves as a guide for programming ARM microcontrollers. It introduces the HAL and LL libraries for STM32 microcontrollers and demonstrates how to work with them. Additionally, it provides information on various projects, including reading RC signals, controlling servo motors, and utilizing LCD displays, and many other projects.
