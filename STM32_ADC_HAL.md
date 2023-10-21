@@ -11,6 +11,8 @@ In Multiple Mode, a multi-channel ADC is used.
  
 1- Select and enable channels of adc in STM32CUBEMX software. for example select IN0 and IN1 for ADC1.  
 
+![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/ad5418c5-81bb-44e6-b4a0-c46e69ed9211)
+
 ![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/f41df72c-fff3-4084-944a-621729bc1120)
 
 
