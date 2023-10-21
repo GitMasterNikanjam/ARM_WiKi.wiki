@@ -1,5 +1,5 @@
 There are three method to get the ADC data from sensor.   
-1- POOLFORCONVERSION   
+1- POLLFORCONVERSION   
 2- INTERRUPT   
 3- DMA  
 
@@ -7,7 +7,7 @@ Also, it can be used in Single Mode or Multiple Channel Mode to acquire data.
 In Single Mode, only one channel of the ADC is used.  
 In Multiple Mode, a multi-channel ADC is used.   
 
-## POOLFORCONVERSION Method for Multiple channels
+## POLLFORCONVERSION Method for Multiple channels
  
 1- Select and enable channels of adc in STM32CUBEMX software. for example select IN0 and IN1 for ADC1.  
 
@@ -184,19 +184,19 @@ void adc_select_1(void)
 ```c++
  while (1)
   {
-		adc_select_0();
-		HAL_ADC_Start(&hadc1);
-		HAL_ADC_PollForConversion(&hadc1, 100);
-		val[0] = HAL_ADC_GetValue(&hadc1);
-		HAL_ADC_Stop(&hadc1);
+	adc_select_0();
+	HAL_ADC_Start(&hadc1);
+	HAL_ADC_PollForConversion(&hadc1, 100);
+	val[0] = HAL_ADC_GetValue(&hadc1);
+	HAL_ADC_Stop(&hadc1);
 		
-		adc_select_1();
-		HAL_ADC_Start(&hadc1);
-		HAL_ADC_PollForConversion(&hadc1, 100);
-		val[1] = HAL_ADC_GetValue(&hadc1);
-		HAL_ADC_Stop(&hadc1);
+	adc_select_1();
+	HAL_ADC_Start(&hadc1);
+	HAL_ADC_PollForConversion(&hadc1, 100);
+	val[1] = HAL_ADC_GetValue(&hadc1);
+	HAL_ADC_Stop(&hadc1);
 	
-		HAL_Delay(100);
+	HAL_Delay(100);
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
