@@ -13,6 +13,9 @@ In Multiple Mode, a multi-channel ADC is used.
 
 ![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/ad5418c5-81bb-44e6-b4a0-c46e69ed9211)
 
+2- Config The ADC Configuration tab as below as:
+
 ![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/f41df72c-fff3-4084-944a-621729bc1120)
 
-
+Select Number of conversion: 2
+For each channel, parameters such as sampling time and rank can be chosen.
