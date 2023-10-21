@@ -88,7 +88,7 @@ static void MX_ADC1_Init(void)
 ```  
 
 4- There are some changes that needed to do.  
-in MX_ADC1_Init() function must change hadc1.Init.NbrOfConversion to 1.
+In the MX_ADC1_Init() function, you must change hadc1.Init.NbrOfConversion to 1.
 and comment all setting for Channels and ranks.
 
 ```c++
@@ -154,11 +154,11 @@ static void MX_ADC1_Init(void)
 ```
 
 5- Define functions in global space in main.c file for selection of channel and relative settings.  
-
+Notic that in all these functions the sConfig.Rank is 1.
 ```c++
 void adc_select_0(void)
 {
-	ADC_ChannelConfTypeDef sConfig = {0};
+  ADC_ChannelConfTypeDef sConfig = {0};
   sConfig.Channel = ADC_CHANNEL_0;
   sConfig.Rank = 1;
   sConfig.SamplingTime = ADC_SAMPLETIME_3CYCLES;
@@ -170,8 +170,8 @@ void adc_select_0(void)
 
 void adc_select_1(void)
 {
-	ADC_ChannelConfTypeDef sConfig = {0};
-	sConfig.Channel = ADC_CHANNEL_1;
+  ADC_ChannelConfTypeDef sConfig = {0};
+  sConfig.Channel = ADC_CHANNEL_1;
   sConfig.Rank = 1;
   sConfig.SamplingTime = ADC_SAMPLETIME_28CYCLES;
   if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)
@@ -179,4 +179,26 @@ void adc_select_1(void)
     Error_Handler();
   }
 }
+```
+6- now you can use these below code in while/loop for reading adc channel 0 and 1.  
+```c++
+ while (1)
+  {
+		adc_select_0();
+		HAL_ADC_Start(&hadc1);
+		HAL_ADC_PollForConversion(&hadc1, 100);
+		val[0] = HAL_ADC_GetValue(&hadc1);
+		HAL_ADC_Stop(&hadc1);
+		
+		adc_select_1();
+		HAL_ADC_Start(&hadc1);
+		HAL_ADC_PollForConversion(&hadc1, 100);
+		val[1] = HAL_ADC_GetValue(&hadc1);
+		HAL_ADC_Stop(&hadc1);
+	
+		HAL_Delay(100);
+    /* USER CODE END WHILE */
+
+    /* USER CODE BEGIN 3 */
+  }
 ```
