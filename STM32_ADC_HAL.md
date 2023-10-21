@@ -9,43 +9,37 @@ In Multiple Mode, a multi-channel ADC is used.
 
 ## Important Functions and Variable 
 ```c++
-HAL_StatusTypeDef HAL_ADC_Init(ADC_HandleTypeDef* hadc);
 
+HAL_StatusTypeDef HAL_ADC_Init(ADC_HandleTypeDef* hadc);
 HAL_StatusTypeDef HAL_ADC_Start(ADC_HandleTypeDef* hadc);
 HAL_StatusTypeDef HAL_ADC_Stop(ADC_HandleTypeDef* hadc);
 HAL_StatusTypeDef HAL_ADC_PollForConversion(ADC_HandleTypeDef* hadc, uint32_t Timeout);
-
 HAL_StatusTypeDef HAL_ADC_PollForEvent(ADC_HandleTypeDef* hadc, uint32_t EventType, uint32_t Timeout);
-
 HAL_StatusTypeDef HAL_ADC_Start_IT(ADC_HandleTypeDef* hadc);
 HAL_StatusTypeDef HAL_ADC_Stop_IT(ADC_HandleTypeDef* hadc);
-
 void HAL_ADC_IRQHandler(ADC_HandleTypeDef* hadc);
-
 HAL_StatusTypeDef HAL_ADC_Start_DMA(ADC_HandleTypeDef* hadc, uint32_t* pData, uint32_t Length);
 HAL_StatusTypeDef HAL_ADC_Stop_DMA(ADC_HandleTypeDef* hadc);
-
 uint32_t HAL_ADC_GetValue(ADC_HandleTypeDef* hadc);
-
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc);
-
 HAL_StatusTypeDef HAL_ADC_ConfigChannel(ADC_HandleTypeDef* hadc, ADC_ChannelConfTypeDef* sConfig);
 
 typedef struct 
 {
-  uint32_t Channel;                /*!< Specifies the channel to configure into ADC regular group.
+  uint32_t Channel;         /*!< Specifies the channel to configure into ADC regular group.
                                         This parameter can be a value of @ref ADC_channels */
-  uint32_t Rank;                   /*!< Specifies the rank in the regular group sequencer.
+  uint32_t Rank;            /*!< Specifies the rank in the regular group sequencer.
                                         This parameter must be a number between Min_Data = 1 and Max_Data = 16 */
-  uint32_t SamplingTime;           /*!< Sampling time value to be set for the selected channel.
-                                        Unit: ADC clock cycles
-                                        Conversion time is the addition of sampling time and processing time (12 ADC clock cycles at ADC resolution 12 bits, 11 cycles at 10 bits, 9 cycles at 8 bits, 7 cycles at 6 bits).
-                                        This parameter can be a value of @ref ADC_sampling_times
-                                        Caution: This parameter updates the parameter property of the channel, that can be used into regular and/or injected groups.
-                                                 If this same channel has been previously configured in the other group (regular/injected), it will be updated to last setting.
-                                        Note: In case of usage of internal measurement channels (VrefInt/Vbat/TempSensor),
-                                              sampling time constraints must be respected (sampling time can be adjusted in function of ADC clock frequency and sampling time setting)
-                                              Refer to device datasheet for timings values, parameters TS_vrefint, TS_temp (values rough order: 4us min). */
+  uint32_t SamplingTime;    /*!< Sampling time value to be set for the selected channel.
+  Unit: ADC clock cycles
+  Conversion time is the addition of sampling time and processing time (12 ADC clock cycles at ADC resolution 12 bits, 11 cycles at 10 bits, 9 cycles at 
+  8 bits, 7 cycles at 6 bits).
+  This parameter can be a value of @ref ADC_sampling_times
+  Caution: This parameter updates the parameter property of the channel, that can be used into regular and/or injected groups.
+  If this same channel has been previously configured in the other group (regular/injected), it will be updated to last setting.
+  Note: In case of usage of internal measurement channels (VrefInt/Vbat/TempSensor),
+  sampling time constraints must be respected (sampling time can be adjusted in function of ADC clock frequency and sampling time setting)
+  Refer to device datasheet for timings values, parameters TS_vrefint, TS_temp (values rough order: 4us min). */
   uint32_t Offset;                 /*!< Reserved for future use, can be set to 0 */
 }ADC_ChannelConfTypeDef;
 ```
