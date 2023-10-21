@@ -10,6 +10,8 @@ In Multiple Mode, a multi-channel ADC is used.
 ## Important Functions and Variable 
 ```c++
 
+ADC_HandleTypeDef hadc1;
+
 HAL_StatusTypeDef HAL_ADC_Init(ADC_HandleTypeDef* hadc);
 HAL_StatusTypeDef HAL_ADC_Start(ADC_HandleTypeDef* hadc);
 HAL_StatusTypeDef HAL_ADC_Stop(ADC_HandleTypeDef* hadc);
@@ -26,10 +28,10 @@ HAL_StatusTypeDef HAL_ADC_ConfigChannel(ADC_HandleTypeDef* hadc, ADC_ChannelConf
 
 typedef struct 
 {
-  uint32_t Channel;         /*!< Specifies the channel to configure into ADC regular group.
-                                        This parameter can be a value of @ref ADC_channels */
-  uint32_t Rank;            /*!< Specifies the rank in the regular group sequencer.
-                                        This parameter must be a number between Min_Data = 1 and Max_Data = 16 */
+  uint32_t Channel;    /*!< Specifies the channel to configure into ADC regular group.
+                       This parameter can be a value of @ref ADC_channels */
+  uint32_t Rank;       /*!< Specifies the rank in the regular group sequencer.
+                       This parameter must be a number between Min_Data = 1 and Max_Data = 16 */
   uint32_t SamplingTime;    /*!< Sampling time value to be set for the selected channel.
   Unit: ADC clock cycles
   Conversion time is the addition of sampling time and processing time (12 ADC clock cycles at ADC resolution 12 bits, 11 cycles at 10 bits, 9 cycles at 
