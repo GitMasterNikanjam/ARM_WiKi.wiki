@@ -6,3 +6,11 @@ There are three method to get the ADC data from sensor.
 Also, it can be used in Single Mode or Multiple Channel Mode to acquire data.   
 In Single Mode, only one channel of the ADC is used.  
 In Multiple Mode, a multi-channel ADC is used.   
+
+## POOLFORCONVERSION Method for Multiple channels
+ 
+1- Select and enable channels of adc in STM32CUBEMX software. for example select IN0 and IN1 for ADC1.  
+
+![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/f41df72c-fff3-4084-944a-621729bc1120)
+
+
