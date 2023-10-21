@@ -8,7 +8,7 @@ In Single Mode, only one channel of the ADC is used.
 In Multiple Mode, a multi-channel ADC is used.   
 
 ## Important Functions and Variable 
-
+```c++
 HAL_StatusTypeDef HAL_ADC_Init(ADC_HandleTypeDef* hadc);
 
 HAL_StatusTypeDef HAL_ADC_Start(ADC_HandleTypeDef* hadc);
@@ -48,7 +48,7 @@ typedef struct
                                               Refer to device datasheet for timings values, parameters TS_vrefint, TS_temp (values rough order: 4us min). */
   uint32_t Offset;                 /*!< Reserved for future use, can be set to 0 */
 }ADC_ChannelConfTypeDef;
-
+```
 
 ## POLLFORCONVERSION Method for Multiple channels
  
