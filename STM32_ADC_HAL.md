@@ -308,13 +308,17 @@ while (1)
 1- Select and enable multiple ADC channel eg IN0 and IN1.   
 2- Set ADC configuration as below as:  
 Dont Forget to enable DMA continuous Requests.  
+
 ![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/f1ff210f-7f83-4e02-ac13-e4270c1d7808)  
+
 3- Set DMA for ADC as below as:  
 Choose Word width for DMA because of 12bit of ADC resolution.  
-![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/f25e522c-ca2e-4de7-ba55-862bd309d285)    
+
+![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/f25e522c-ca2e-4de7-ba55-862bd309d285)  
+  
 4- Generate the code and got main.c file.  
 define a ```uint32_t val[2]``` variable in global space.  
 write ```HAL_ADC_Start_DMA(&hadc1, val, 2);``` before while loop.  
-now the adc values store in val variable.  
+now the adc values store in val variable.    
 
 
