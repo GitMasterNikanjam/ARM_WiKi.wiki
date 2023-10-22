@@ -303,4 +303,5 @@ while (1)
 		
 	HAL_Delay(5);
   }
-```
+```  
+## DMA Method for Multiple channels
