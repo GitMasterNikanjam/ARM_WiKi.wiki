@@ -246,6 +246,61 @@ void adc_select_1(void)
 1- Select and enable multiple ADC channel. eg IN0 and IN1.  
 2- Enable Scan conversion mode and disable Continuous conversion.  
 Select EOC flag at the end of single channel conversion.  
-select number of conversion for regular conversion mode to 1.  
-![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/0c349b2f-b9b7-4d77-b9a3-3767ea74ddda)
-3- Enable NVIC for ADC interrupts.
+select number of conversion for regular conversion mode to 1.    
+
+![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/0c349b2f-b9b7-4d77-b9a3-3767ea74ddda)   
+
+3- Enable NVIC for ADC interrupts.   
+4- Generate the code and go to code and main.c file 
+in main.c file above of main function write this below code:  
+```c++
+volatile uint32_t val1,val2;
+ADC_ChannelConfTypeDef sConfig = {0};
+volatile uint8_t adc_flag = 0;			// flag for adc interrupt is busy
+
+void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)
+{
+	if(sConfig.Channel == ADC_CHANNEL_0)
+		val1 = HAL_ADC_GetValue(&hadc1);
+	else if(sConfig.Channel == ADC_CHANNEL_1)
+		val2 = HAL_ADC_GetValue(&hadc1);
+	adc_flag = 0;
+}
+
+void ADC_Read_IT(uint8_t channel_number)
+{
+	while(adc_flag == 1){}		
+		
+	adc_flag = 1;
+	sConfig.Rank = 1;
+	switch(channel_number)
+	{
+		case 0:
+			sConfig.Channel = ADC_CHANNEL_0;
+			sConfig.SamplingTime = ADC_SAMPLETIME_3CYCLES;
+		break;
+		case 1:
+			sConfig.Channel = ADC_CHANNEL_1;
+			sConfig.SamplingTime = ADC_SAMPLETIME_3CYCLES;
+		break;
+	}
+	
+	if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)
+	{
+		Error_Handler();
+	}
+	
+	HAL_ADC_Start_IT(&hadc1);
+	
+}
+```  
+and in while loop you can write for read adc of each channels that you need.  
+```c++
+while (1)
+  {
+	ADC_Read_IT(0);
+	ADC_Read_IT(1);
+		
+	HAL_Delay(5);
+  }
+```
