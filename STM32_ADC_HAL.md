@@ -316,7 +316,7 @@ Choose Word width for DMA because of 12bit of ADC resolution.
 
 ![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/f25e522c-ca2e-4de7-ba55-862bd309d285)  
   
-4- Generate the code and got main.c file.  
+4- Generate the code and go to main.c file.  
 define a ```uint32_t val[2]``` variable in global space.  
 write ```HAL_ADC_Start_DMA(&hadc1, val, 2);``` before while loop.  
 now the adc values store in val variable.    
