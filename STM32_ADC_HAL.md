@@ -241,3 +241,11 @@ void adc_select_1(void)
     /* USER CODE BEGIN 3 */
   }
 ```
+## INTERRUPT Method for Multiple channels
+
+1- Select and enable multiple ADC channel. eg IN0 and IN1.  
+2- Enable Scan conversion mode and disable Continuous conversion.  
+Select EOC flag at the end of single channel conversion.  
+select number of conversion for regular conversion mode to 1.  
+![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/0c349b2f-b9b7-4d77-b9a3-3767ea74ddda)
+3- Enable NVIC for ADC interrupts.
