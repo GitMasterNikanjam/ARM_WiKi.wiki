@@ -267,7 +267,7 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc)
 	adc_flag = 0;
 }
 
-void ADC_Read_IT(uint8_t channel_number)
+void ADC_Read_IT(uint8_t channel_number)  // function for select adc channel and request interrupt for that
 {
 	while(adc_flag == 1){}		
 		
@@ -275,14 +275,14 @@ void ADC_Read_IT(uint8_t channel_number)
 	sConfig.Rank = 1;
 	switch(channel_number)
 	{
-		case 0:
-			sConfig.Channel = ADC_CHANNEL_0;
-			sConfig.SamplingTime = ADC_SAMPLETIME_3CYCLES;
-		break;
-		case 1:
-			sConfig.Channel = ADC_CHANNEL_1;
-			sConfig.SamplingTime = ADC_SAMPLETIME_3CYCLES;
-		break;
+	 case 0:
+		sConfig.Channel = ADC_CHANNEL_0;
+		sConfig.SamplingTime = ADC_SAMPLETIME_3CYCLES;
+	 break;
+	 case 1:
+		sConfig.Channel = ADC_CHANNEL_1;
+		sConfig.SamplingTime = ADC_SAMPLETIME_3CYCLES;
+	 break;
 	}
 	
 	if (HAL_ADC_ConfigChannel(&hadc1, &sConfig) != HAL_OK)
@@ -298,8 +298,8 @@ and in while loop you can write for read adc of each channels that you need.
 ```c++
 while (1)
   {
-	ADC_Read_IT(0);
-	ADC_Read_IT(1);
+	ADC_Read_IT(0); // read adc channel 0 by interrupt
+	ADC_Read_IT(1); // read adc channel 1 by interrupt
 		
 	HAL_Delay(5);
   }
