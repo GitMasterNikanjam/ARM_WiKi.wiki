@@ -21,13 +21,13 @@ WIZ850io is an compact-sized network module that includes W5500(TCP/IP & Etherne
 - Very small form factor : 23mm x 25mm x 18mm   
 - 1 x 6, 2.54mm Pin Header x 2   
 
-# Pin Assignment
+# Pin Assignment  
 
-![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/fcda7001-c7cd-4885-804f-fb2d64e5e954)
+<img width="400px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/fcda7001-c7cd-4885-804f-fb2d64e5e954">  
 
-Download Full DataSheet: https://www.wiznet.io/product-item/wiz850io/
+Download Full DataSheet and Manual: https://www.wiznet.io/product-item/wiz850io/
 
-Pin Description
+# Pin Description   
 
 <html>
 <body>
@@ -65,13 +65,15 @@ J2 | 1 | P | GND | Ground
 
 User need to wait for 50ms after this pin is changed to HIGH to communicate with WIZ850io. (Refer to 5. Timing Diagram)
 
-SPI Operations
+# SPI Operations
 
-As WIZ850io consists of W5500 and others, SPI operation of WIZ850io follows one of W5500. For more information about SPI operation of WIZ850io, please refer to [W5500 Datasheet](https://docs.wiznet.io/Product/iEthernet/W5500/datasheet).
+As WIZ850io consists of W5500 and others, SPI operation of WIZ850io follows one of W5500. For more information about SPI operation of WIZ850io, please refer to [W5500 Datasheet](https://docs.wiznet.io/Product/iEthernet/W5500/datasheet).   
 
-Timing Diagram  
-Reset Timing
-![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/668bffee-47ad-483a-8c28-7e8cd604a190)
+# Timing Diagram  
+
+## Reset Timing   
+
+<img width="400px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/668bffee-47ad-483a-8c28-7e8cd604a190">
 
 <html>
 <body>
@@ -87,9 +89,9 @@ TPL | Internal Auto Configuration Time | - | 50ms
 </html>
 
 
-SPI Timing
+## SPI Timing   
 
-![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/0e1de4f5-1bde-4cc5-851e-80b5026ffe69)
+<img width="400px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/0e1de4f5-1bde-4cc5-851e-80b5026ffe69">
 
 <html>
 <body>
@@ -106,6 +108,6 @@ TCS | nSCS High duration | 5 | - | ns
 </body>
 </html>
 
-Dimension
+# Dimension
 
-![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/4d8ff17f-47fa-485e-9f88-9720aa3c6349)
+<img width="400px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/4d8ff17f-47fa-485e-9f88-9720aa3c6349">
