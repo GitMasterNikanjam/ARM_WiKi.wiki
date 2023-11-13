@@ -1,6 +1,6 @@
 In this tutorial, we’ll be discussing the SPI hardware in STM32 microcontrollers. we’ll get a closer look at the STM32 SPI hardware module and its internal functionalities, modes of operation, options, and configurations. In conclusion, we’ll take a look at the possible interrupt signals that can be triggered by the SPI hardware. And the different modes to perform SPI transmit & receive operations like (polling – interrupt – DMA).   
 
-Finally, we’ll check the available SPI configuration inside of CubeMX and how to configure & operate the peripheral using the provided HAL APIs. And that’s it for this theoretical tutorial. Next, we’ll do a couple of LABs to practice using SPI in different projects for communication and modules interfacing with STM32 microcontrollers.   
+Finally, we’ll check the available SPI configuration inside of CubeMX and how to configure & operate the peripheral using the provided HAL APIs. And that’s it for this theoretical tutorial.     
 
 -----------------------
 
@@ -254,16 +254,4 @@ void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef * hspi)
     // TX-RX Done .. Do Something ...
 }  
 ```
-The SPI Communication Bus Demonstrated in This Tutorial Will Be Used In The Following Next Tutorials:    
-
-- MCU – MCU Communication Over SPI    
-- External Serial SPI FLASH   
-- SD Card Interfacing   
-- Dot Matrix Display   
-- nRF24L01 Driver Library   
-- and more…   
- 
-
-That’s it for this tutorial. If you’d like to see the practical LAB examples for SPI and other interfacing projects and libraries we’ll build using this peripheral, just keep progressing through this series of tutorials and click to the next tutorial link down below.    
-
 
