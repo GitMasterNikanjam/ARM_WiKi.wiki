@@ -36,7 +36,7 @@ In this section, we’ll get a deep insight into the STM32 SPI module hardware, 
 
 ## 2.1 STM32 SPI Block Diagram
 
-![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/529bfe04-a48b-45ee-af76-0ac2e38b2723)
+<img width="700px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/529bfe04-a48b-45ee-af76-0ac2e38b2723">
 
 As you can see in the SPI block diagram above, there is the main shift register lying between two buffer registers one for transmission (TX) and the other for reception (RX). And a logical control unit on the right side with a bunch of signals coming in and out to the control registers.    
 
