@@ -161,5 +161,4 @@ There are many reasons that make SPI stands out as a serial communication interf
 - No hardware-level error-checking protocol is defined.    
 - Many existing variations and conventions make it ambiguous sometimes and you’ve to dig very deep in the datasheet and underline every single word.   
 - Can only support very short distances (usually onboard communications) compared to RS-232 and CAN-Bus.    
-
-# 2. SPI Hardware In STM32  
+ 
