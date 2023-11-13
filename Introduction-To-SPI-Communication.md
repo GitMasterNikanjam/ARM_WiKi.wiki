@@ -6,7 +6,7 @@ SPI is an acronym for (Serial Peripheral Interface) pronounced as “S-P-I” or
 
 In typical SPI communication, there should be at least 2 devices attached to the SPI bus. One of them should be the master and the other will essentially be a slave. The master initiates communication by generating a serial clock signal to shift a data frame out, at the same time serial data is being shifted-in to the master. This process is the same whether it’s a read or write operation.     
 
-<img width="700px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/4aaa9704-3fc1-4b32-bbbc-9b1a000c435a">   
+<img width="400px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/4aaa9704-3fc1-4b32-bbbc-9b1a000c435a">   
 
 - MOSI -> Master output slave input (DOUT From Master).   
 - MISO -> Master input slave output (DOUT From Slave).   
@@ -29,7 +29,7 @@ The convention we’re going to follow in this tutorial and upcoming topics rela
 
 The typical SPI connection between a single master and a single slave is indicated in the diagram below.    
 
-<img width="700px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/b759eea7-66ba-4306-9186-d8ab9c3d8474">
+<img width="400px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/b759eea7-66ba-4306-9186-d8ab9c3d8474">
 
 
 ## SPI Modes of Operation   
@@ -68,7 +68,7 @@ CKE can be configured to be 1 or 0. Which means you can set the edge on which th
 
 The clock phase and the polarity together control whether the data is latched on the rising or falling edge (CKE) as well as the IDLE state of the clock (CKP).  The diagram below summarizes all the clock configuration combinations and highlighting when the data is actually latched.    
 
-<img width="700px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/b9e326f0-f970-4e96-8961-83fbe449f3eb">
+<img width="400px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/b9e326f0-f970-4e96-8961-83fbe449f3eb">
 
 As you might have noticed, if the SPI Master doesn’t configure the CKP (clock polarity) & CKE (clock phase) to what the slave device expects, any sort of communication (write/read) will fail.   
 
@@ -115,20 +115,20 @@ You should also double-check the modes table included in the microcontroller’s
 All devices on the SPI bus including the master and all slaves can all be connected in a couple of different configurations. Which mostly depend on how they are manufactured and how data should be flowing through the network of devices in that particular application. I’ll briefly describe both of these configurations hereafter.   
 
 Daisy Chain 
-<img width="700px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/02cc6e14-9647-480d-b80d-07d642486a7b">
+<img width="400px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/02cc6e14-9647-480d-b80d-07d642486a7b">
 
 In the digital communication world, when devices are connected together in such a way that data has to circulate between devices until it reaches destination device, it’s then called a Daisy Chain!    
 
 Each device is connected between 2 other devices in a circular (Logically) way as shown in the diagram down below. [note that: a logical circle is a term that describes data circulation flow in the network which means that devices connection doesn’t necessarily need to be circular in shape].    
 
-<img width="700px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/0893e5fc-c59f-4882-87af-18e263ffb248">
+<img width="400px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/0893e5fc-c59f-4882-87af-18e263ffb248">
 
 
 The SPI port of each slave device is designed to send data out during the second group of clock pulses an exact copy of the data it received during the first group of clock pulses. The whole chain acts as a communication shift register. Each slave copies the input data to the output in the next clock cycle until the SS line goes high. Such a feature only requires a single SS line from the master, rather than a separate SS line for each slave.    
 
 That means a data frame will keep propagating through slave devices as long as the SS line is held low. The following diagram will show you how a single SPI master can address multiple slave devices using only one SS line.    
 
-<img width="700px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/f7d4d43f-9a67-4eba-b819-41a534fd9d72">
+<img width="400px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/f7d4d43f-9a67-4eba-b819-41a534fd9d72">
 
 And that’s it for the daisy chain SPI bus configuration. Now, we’ll turn over to see the other configuration which we’ll be actually implementing before the end of this tutorial.   
 
@@ -138,7 +138,7 @@ In the independent slave configuration, there is an independent slave select lin
 
 A typical connection diagram for a system with multiple slaves connected in the independent configuration is shown below.   
 
-<img width="700px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/8ecd993e-7d0d-44b2-8ecd-4ff8e432675f">
+<img width="400px" src="https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/8ecd993e-7d0d-44b2-8ecd-4ff8e432675f">
 
 As you can see, this configuration can be impractical in case your system involves many SPI slave devices. Which will require too many IO pins to control all SS lines.   
 
