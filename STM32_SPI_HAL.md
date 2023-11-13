@@ -172,84 +172,88 @@ We can also enable/disable interrupts for SPI in the NVIC tab if you’re willin
 ## 1.  STM32 SPI Blocking Mode HAL Functions
 
 For Transmission
+```cpp
 HAL_SPI_Transmit(SPI_HandleTypeDef * hspi, uint8_t * pData, uint16_t Size, uint32_t Timeout);
-
+```
 For Reception
+```cpp
 HAL_SPI_Receive(SPI_HandleTypeDef * hspi, uint8_t * pData, uint16_t Size, uint32_t Timeout);
-
+```
 For Transmit-Receive
+```cpp
 HAL_SPI_TransmitReceive(SPI_HandleTypeDef * hspi, uint8_t * pTxData, uint8_t * pRxData, uint16_t Size, uint32_t Timeout);
-
+```
 ## 2.  STM32 SPI Interrupt Mode HAL Functions
 
 For Transmission
+```cpp
 HAL_SPI_Transmit_IT(SPI_HandleTypeDef * hspi, uint8_t * pData, uint16_t Size);
-
+```
 After calling the above function, the SPI peripheral will start sending all the data bytes in the buffer one by one until it’s done. When it’s done this function below will be called and executed, if you’d like to do something upon data transmission completion, then add that to your code in the application source file (main.c).   
-
+```cpp
 void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef * hspi)
 {
     // TX Done .. Do Something ...
 }
-
+```
 For Reception
-
+```cpp
 HAL_SPI_Receive_IT(SPI_HandleTypeDef * hspi, uint8_t * pData, uint16_t Size);
-
+```
 
 After calling the above function, the SPI peripheral will start receiving all the incoming data bytes in the buffer one by one until it’s done. When it’s done this function below will be called and executed, if you’d like to do something upon data reception completion, then add that to your code in the application source file (main.c).   
-
+```cpp
 void HAL_SPI_RxCpltCallback(SPI_HandleTypeDef * hspi)
 {
     // RX Done .. Do Something ...
 }
-
+```
 For Transmit-Receive
-
+```cpp
 HAL_SPI_TransmitReceive_IT(SPI_HandleTypeDef * hspi, uint8_t * pTxData, uint8_t * pRxData, uint16_t Size);
-
+```
 After calling the above function, the SPI peripheral will start sending-receiving all the incoming data bytes in the buffers one by one until it’s done. When it’s done this function below will be called and executed, if you’d like to do something upon data transmission-reception completion, then add that to your code in the application source file (main.c).   
-
+```cpp
 void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef * hspi)
 {
     // TX-RX Done .. Do Something ...
 } 
-
+```
 ## 3.  STM32 SPI DMA Mode HAL Functions
 
 For Transmission
-
+```cpp
 HAL_SPI_Transmit_DMA(SPI_HandleTypeDef * hspi, uint8_t * pData, uint16_t Size);
-
+```
 After calling the above function, the SPI peripheral will start sending all the data bytes in the buffer one by one until it’s done (in DMA Mode). When it’s done this function below will be called and executed, if you’d like to do something upon data transmission completion, then add that to your code in the application source file (main.c).    
-
+```cpp
 void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef * hspi)
 {
     // TX Done .. Do Something ...
 }
-
+```
 For Reception   
-
+```cpp
 HAL_SPI_Receive_DMA(SPI_HandleTypeDef * hspi, uint8_t * pData, uint16_t Size);   
-
+```
 After calling the above function, the SPI peripheral will start receiving all the incoming data bytes in the buffer one by one until it’s done (in DMA Mode). When it’s done this function below will be called and executed, if you’d like to do something upon data reception completion, then add that to your code in the application source file (main.c).   
-
+```cpp
 void HAL_SPI_RxCpltCallback(SPI_HandleTypeDef * hspi)
 {
     // RX Done .. Do Something ...
 }
-
+```
 For Transmit-Receive   
-
+```cpp
 HAL_SPI_TransmitReceive_DMA(SPI_HandleTypeDef * hspi, uint8_t * pTxData, uint8_t * pRxData, uint16_t Size);
-
+```
 After calling the above function, the SPI peripheral will start sending-receiving all the incoming data bytes in the buffers one by one until it’s done (in DMA Mode). When it’s done this function below will be called and executed, if you’d like to do something upon data transmission-reception completion, then add that to your code in the application source file (main.c).   
-
+```cpp
 void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef * hspi)
 {
     // TX-RX Done .. Do Something ...
 }  
-
+```
 The SPI Communication Bus Demonstrated in This Tutorial Will Be Used In The Following Next Tutorials:    
 
 - MCU – MCU Communication Over SPI    
