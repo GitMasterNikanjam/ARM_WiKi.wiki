@@ -287,4 +287,143 @@ SPI Master mode fault (MODF) –  Master mode fault occurs when the master devic
 SPI Overrun condition –  An overrun condition occurs when the master device has sent data bytes and the slave device has not cleared the RXNE bit resulting from the previous data byte transmitted.   
 SPI CRC error –  This flag is used to verify the validity of the value received when the CRCEN bit in the SPI_CR1 register is set. The CRCERR flag in the SPI_SR register is set if the value received in the shift register does not match the receiver SPI_RXCRCR value.    
 
+# 5. STM32 SPI Interrupts  
+
+The SPI interrupt events are connected to the same interrupt vector. So the SPI fires a single interrupt signal regardless of the source of it. The software will have to detect it. These events generate an interrupt if the corresponding Enable Control Bit is set.    
+
+![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/b506652a-cb20-437b-b1ee-3e63733addbc)
+
+# 6. STM32 SPI Transmit & Receive Modes  
+
+In this section, I’ll list the possible ways that you can handle SPI transactions in your firmware applications. For code example LABs and testing, just click on the next tutorial button and keep going through this series of tutorials. There will be lots of examples and libraries that we’ll build based on SPI communication.    
+
+## SPI With Polling
+
+The first and the easiest way to do anything in embedded software is just to poll for the hardware resource until it’s ready to move on to the next step in your program instructions. However, it’s the least efficient way to do things and the CPU will end up wasting so much time in a “busy-waiting” state.   
+
+It’s the same thing for both transmission and reception. You just wait until the current byte of data to be transmitted so you can start the next one and so on.     
+
+## SPI With Interrupts
+
+We can, however, enable the SPI interrupts and have a signal when it’s done and ready for servicing by CPU. Either for data that has been sent or received. Which saves a lot of time and has been always the best way to handle events like that.    
+
+However, in some “Time Critical” applications we need everything to be as deterministic, in time, as possible. And a major problem with interrupts is that we can’t expect when it’d arrive or during which task. That can potentially screw up the timing behavior of the system, Especially with an extremely fast communication bus like SPI that can definitely block the CPU if you’re receiving massive data blocks at a very high rate.  
+
+## SPI With DMA  
+
+To operate at its maximum speed, the SPI needs to be fed with the data for transmission and the data received on the Rx buffer should be read to avoid overrun. To facilitate the transfers, the SPI features a DMA capability implementing a simple request/acknowledge protocol.    
+
+A DMA access is requested when the enable bit in the SPI_CR2 register is enabled. Separate requests must be issued to the Tx and Rx buffers.    
+
+Using the DMA unit not only will make the SPI going at full speed on both sides of communication, but it will also free the CPU from doing the data transfers “from peripheral to memory”. This will end up saving a lot of time and is considered to be the most efficient way to handle this peripheral to memory data transfer and vice versa.    
+
+# 7. SPI Configuration In CubeMX  
+
+In the next few tutorials, we’ll be doing some practical LABs to implement SPI receiver/transmitter code examples. In which we’ll be using the CubeMX software tool to configure the SPI hardware. Therefore, in this section, I’ll introduce to you the features and options that can be configured within CubeMX GUI for SPI peripheral.    
+
+Here is the configuration tab for the SPI peripheral in CubeMX. And those are the possible modes for SPI.    
+
+![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/a8b61f4e-dd45-4f39-9c9c-175ecbb37e82)
+
+Let’s pick the “Full-Duplex Master” mode for example. You’ll find that now we’re able to set the baud rate, frame type and size, NSS pin control, CRC, SPI Mode Number (Clock Phase & Polarity), and other parameters.    
+ 
+We can also enable/disable interrupts for SPI in the NVIC tab if you’re willing to use interrupt mode instead of polling the peripheral. And the same goes for the DMA, you can click the DMA tab to “Add” a DMA channel dedicated to SPI transfer and configure its parameters.  
+
+![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/000e3fcb-7694-4396-8f73-a8b551a3b298)
+
+# 8. SPI HAL Functions APIs  
+
+## 1.  STM32 SPI Blocking Mode HAL Functions
+
+For Transmission
+HAL_SPI_Transmit(SPI_HandleTypeDef * hspi, uint8_t * pData, uint16_t Size, uint32_t Timeout);
+
+For Reception
+HAL_SPI_Receive(SPI_HandleTypeDef * hspi, uint8_t * pData, uint16_t Size, uint32_t Timeout);
+
+For Transmit-Receive
+HAL_SPI_TransmitReceive(SPI_HandleTypeDef * hspi, uint8_t * pTxData, uint8_t * pRxData, uint16_t Size, uint32_t Timeout);
+
+## 2.  STM32 SPI Interrupt Mode HAL Functions
+
+For Transmission
+HAL_SPI_Transmit_IT(SPI_HandleTypeDef * hspi, uint8_t * pData, uint16_t Size);
+
+After calling the above function, the SPI peripheral will start sending all the data bytes in the buffer one by one until it’s done. When it’s done this function below will be called and executed, if you’d like to do something upon data transmission completion, then add that to your code in the application source file (main.c).   
+
+void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef * hspi)
+{
+    // TX Done .. Do Something ...
+}
+
+For Reception
+
+HAL_SPI_Receive_IT(SPI_HandleTypeDef * hspi, uint8_t * pData, uint16_t Size);
+
+
+After calling the above function, the SPI peripheral will start receiving all the incoming data bytes in the buffer one by one until it’s done. When it’s done this function below will be called and executed, if you’d like to do something upon data reception completion, then add that to your code in the application source file (main.c).   
+
+void HAL_SPI_RxCpltCallback(SPI_HandleTypeDef * hspi)
+{
+    // RX Done .. Do Something ...
+}
+
+For Transmit-Receive
+
+HAL_SPI_TransmitReceive_IT(SPI_HandleTypeDef * hspi, uint8_t * pTxData, uint8_t * pRxData, uint16_t Size);
+
+After calling the above function, the SPI peripheral will start sending-receiving all the incoming data bytes in the buffers one by one until it’s done. When it’s done this function below will be called and executed, if you’d like to do something upon data transmission-reception completion, then add that to your code in the application source file (main.c).   
+
+void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef * hspi)
+{
+    // TX-RX Done .. Do Something ...
+} 
+
+## 3.  STM32 SPI DMA Mode HAL Functions
+
+For Transmission
+
+HAL_SPI_Transmit_DMA(SPI_HandleTypeDef * hspi, uint8_t * pData, uint16_t Size);
+
+After calling the above function, the SPI peripheral will start sending all the data bytes in the buffer one by one until it’s done (in DMA Mode). When it’s done this function below will be called and executed, if you’d like to do something upon data transmission completion, then add that to your code in the application source file (main.c).    
+
+void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef * hspi)
+{
+    // TX Done .. Do Something ...
+}
+
+For Reception   
+
+HAL_SPI_Receive_DMA(SPI_HandleTypeDef * hspi, uint8_t * pData, uint16_t Size);   
+
+After calling the above function, the SPI peripheral will start receiving all the incoming data bytes in the buffer one by one until it’s done (in DMA Mode). When it’s done this function below will be called and executed, if you’d like to do something upon data reception completion, then add that to your code in the application source file (main.c).   
+
+void HAL_SPI_RxCpltCallback(SPI_HandleTypeDef * hspi)
+{
+    // RX Done .. Do Something ...
+}
+
+For Transmit-Receive   
+
+HAL_SPI_TransmitReceive_DMA(SPI_HandleTypeDef * hspi, uint8_t * pTxData, uint8_t * pRxData, uint16_t Size);
+
+After calling the above function, the SPI peripheral will start sending-receiving all the incoming data bytes in the buffers one by one until it’s done (in DMA Mode). When it’s done this function below will be called and executed, if you’d like to do something upon data transmission-reception completion, then add that to your code in the application source file (main.c).   
+
+void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef * hspi)
+{
+    // TX-RX Done .. Do Something ...
+}  
+
+The SPI Communication Bus Demonstrated in This Tutorial Will Be Used In The Following Next Tutorials:    
+
+- MCU – MCU Communication Over SPI    
+- External Serial SPI FLASH   
+- SD Card Interfacing   
+- Dot Matrix Display   
+- nRF24L01 Driver Library   
+- and more…   
+ 
+
+That’s it for this tutorial. If you’d like to see the practical LAB examples for SPI and other interfacing projects and libraries we’ll build using this peripheral, just keep progressing through this series of tutorials and click to the next tutorial link down below.    
+
 
