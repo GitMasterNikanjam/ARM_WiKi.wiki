@@ -145,3 +145,22 @@ Go to the Ethernet directory and copy these file/directory to your src directory
 - `wizchip_conf.h` file   
 - `W5500` directory   
 
+save these file/directory in a folder named ioLibrary_w5500.    
+
+![image](https://github.com/GitMasterNikanjam/ARM_utility/assets/19185155/4e6e344c-91cd-4b00-86a3-4da6d2cea2ba)
+
+Add Library Files:   
+
+Create a new folder in your project directory to store the library files if one doesn't exist.
+Copy the library files (header files and source files) into this folder. Ensure that you have the correct versions of the library compatible with your STM32CubeMX project.   
+
+Include Library Files in uVision:      
+
+In uVision, right-click on your project in the "Project" tab and select "Options for Target..."    
+Under the "C/C++" tab, click on "Include Paths."    
+Add the path to the folder containing your library files.     
+
+Add Library Source Files to Project:   
+
+Back in the uVision project window, right-click on the "Source Group" where you want to add the library files.   
+Choose "Add Existing Files to Group..." and select the library source files.     
