@@ -441,6 +441,12 @@ CN_GET_TIMEOUT: This control type is used to get the current network timeout, re
 
 These control types provide a way to perform specific actions or queries related to network configuration and behavior using the ctlnetwork function. When calling ctlnetwork, you would specify one of these control types based on the operation you want to perform and provide the corresponding argument (if required) based on the control type.      
  
+```cpp
+uint8_t wizchip_spi_readbyte(void);
+void 	wizchip_spi_writebyte(uint8_t wb);
+void 	wizchip_spi_readburst(uint8_t* pBuf, uint16_t len); 	
+void 	wizchip_spi_writeburst(uint8_t* pBuf, uint16_t len);
+```
 
 
 
