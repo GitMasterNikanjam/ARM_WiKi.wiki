@@ -351,7 +351,7 @@ In practice, you would use this function to register your own SPI interface hand
 
 8- **reg_wizchip_spiburst_cbfunc**    
 
-``cpp
+```cpp
 void reg_wizchip_spiburst_cbfunc(void (*spi_rb)(uint8_t* pBuf, uint16_t len), void (*spi_wb)(uint8_t* pBuf, uint16_t len));
 ```
 
