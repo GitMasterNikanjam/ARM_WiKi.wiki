@@ -466,13 +466,5 @@ These control types provide a way to perform specific actions or queries related
  
 
 
-```cpp
-uint8_t wizchip_spi_readbyte(void);
-void 	wizchip_spi_writebyte(uint8_t wb);
-void 	wizchip_spi_readburst(uint8_t* pBuf, uint16_t len); 	
-void 	wizchip_spi_writeburst(uint8_t* pBuf, uint16_t len);
-```
-
-
 
 
