@@ -9,15 +9,7 @@ In Multiple Mode, a multi-channel ADC is used.
 
 ## Important Functions and Variable 
 
-<!-- Link to Prism.js CSS for styling -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.23.0/themes/prism.min.css" rel="stylesheet" />
-
-<!-- Script to include Prism.js -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.23.0/prism.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.23.0/components/prism-cpp.min.js"></script>
-
-<!-- Your C++ code within <pre> and <code> tags for proper formatting -->
-<pre><code class="language-cpp">
+'''C++
 ADC_HandleTypeDef hadc1;
 
 typedef struct 
@@ -51,8 +43,7 @@ HAL_StatusTypeDef HAL_ADC_Stop_DMA(ADC_HandleTypeDef* hadc);
 uint32_t HAL_ADC_GetValue(ADC_HandleTypeDef* hadc);
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc);
 HAL_StatusTypeDef HAL_ADC_ConfigChannel(ADC_HandleTypeDef* hadc, ADC_ChannelConfTypeDef* sConfig);
-
-</code></pre>
+'''
 
 ## POLLFORCONVERSION Method for Multiple channels
  
