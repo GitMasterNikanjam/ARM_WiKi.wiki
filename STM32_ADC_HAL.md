@@ -9,7 +9,7 @@ In Multiple Mode, a multi-channel ADC is used.
 
 ## Important Functions and Variable 
 
-'''C++
+```c++
 ADC_HandleTypeDef hadc1;
 
 typedef struct 
@@ -43,7 +43,7 @@ HAL_StatusTypeDef HAL_ADC_Stop_DMA(ADC_HandleTypeDef* hadc);
 uint32_t HAL_ADC_GetValue(ADC_HandleTypeDef* hadc);
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef* hadc);
 HAL_StatusTypeDef HAL_ADC_ConfigChannel(ADC_HandleTypeDef* hadc, ADC_ChannelConfTypeDef* sConfig);
-'''
+```
 
 ## POLLFORCONVERSION Method for Multiple channels
  
