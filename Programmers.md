@@ -292,3 +292,186 @@ When designing a port for a programmer on a PCB, the primary goal is to provide 
 
 ![image](https://github.com/user-attachments/assets/680d4d45-1214-43ef-be0d-468e84ad357a)
 
+---------------------------------
+
+For **ULINK2**, the pinout for the **20-pin JTAG connector** is slightly different compared to the standard ARM JTAG layout. Here's the correct pinout for the **ULINK2 JTAG** interface:
+
+### ULINK2 JTAG 20-Pin Connector Pinout:
+| Pin Number | Signal Name | Description                          |
+|------------|-------------|--------------------------------------|
+| 1          | VCC (Target)| Target VCC (Power Supply Reference)  |
+| 2          | VCC (Sense) | VCC Sense (Detect Target Voltage)    |
+| 3          | nTRST       | JTAG Test Reset                      |
+| 4          | GND         | Ground                               |
+| 5          | TDI         | JTAG Test Data In                    |
+| 6          | GND         | Ground                               |
+| 7          | TMS         | JTAG Test Mode Select                |
+| 8          | GND         | Ground                               |
+| 9          | TCK         | JTAG Test Clock                      |
+| 10         | GND         | Ground                               |
+| 11         | RTCK        | JTAG Return Test Clock               |
+| 12         | GND         | Ground                               |
+| 13         | TDO         | JTAG Test Data Out                   |
+| 14         | GND         | Ground                               |
+| 15         | RESET       | Target Reset (Active Low)            |
+| 16         | GND         | Ground                               |
+| 17         | NC          | Not Connected                        |
+| 18         | GND         | Ground                               |
+| 19         | DBGACK      | Debug Acknowledge (Optional)         |
+| 20         | GND         | Ground                               |
+
+### Pin 19 for ULINK2 JTAG:
+For **ULINK2**, **Pin 19** is **DBGACK (Debug Acknowledge)**. This is an optional signal used in some JTAG setups to acknowledge debug requests.
+
+- **DBGACK** is not always required for basic JTAG debugging or programming, but it can be used in more complex debugging scenarios to signal when the target has acknowledged a debug request.
+
+### Summary for ULINK2:
+- **Pin 1 (VCC Target)**: Connected to the target's VCC, providing the reference voltage.
+- **Pin 2 (VCC Sense)**: Used by the programmer to detect the target voltage.
+- **Pin 19 (DBGACK)**: Debug acknowledge, used optionally for signaling debug events.
+
+If you’re not using complex debugging features, you may not need to connect **Pin 19 (DBGACK)**, but it is part of the JTAG pinout for ULINK2.
+
+--------------------
+
+The **J-Link** follows the **standard 20-pin JTAG/SWD connector** layout, which is commonly used for ARM Cortex devices. This layout includes both JTAG and SWD (Serial Wire Debug) pins. Here's the pinout for **J-Link V6**:
+
+### J-Link 20-Pin Connector Pinout (JTAG/SWD):
+| Pin Number | Signal Name | Description                          |
+|------------|-------------|--------------------------------------|
+| 1          | VTref        | Target reference voltage (Input, connected to the target VCC) |
+| 2          | GND          | Ground                              |
+| 3          | nTRST        | JTAG Test Reset (optional)           |
+| 4          | GND          | Ground                              |
+| 5          | TDI          | JTAG Test Data In                   |
+| 6          | GND          | Ground                              |
+| 7          | TMS / SWDIO  | JTAG Test Mode Select / SWD I/O     |
+| 8          | GND          | Ground                              |
+| 9          | TCK / SWCLK  | JTAG Test Clock / SWD Clock         |
+| 10         | GND          | Ground                              |
+| 11         | RTCK         | JTAG Return Test Clock (optional)   |
+| 12         | GND          | Ground                              |
+| 13         | TDO          | JTAG Test Data Out                  |
+| 14         | GND          | Ground                              |
+| 15         | RESET        | Target Reset (Active Low)           |
+| 16         | GND          | Ground                              |
+| 17         | NC / DBGRQ   | Not connected / Debug Request (optional) |
+| 18         | GND          | Ground                              |
+| 19         | NC / 5V      | Not connected / 5V Supply           |
+| 20         | GND          | Ground                              |
+
+### Pin Definitions:
+- **Pin 1 (VTref)**: This is the **input reference voltage pin** from the target. The J-Link uses it to adapt the I/O voltage levels for communication. It should be connected to the target's VCC.
+- **Pin 7 (TMS/SWDIO)**: Used for **JTAG Test Mode Select** or **SWDIO** in SWD mode.
+- **Pin 9 (TCK/SWCLK)**: Used for **JTAG Test Clock** or **SWD Clock** in SWD mode.
+- **Pin 15 (RESET)**: Used to reset the target microcontroller.
+- **Pin 19**: Typically not connected, but can optionally be used for **5V Supply** in some cases.
+
+### Key Points:
+- **VTref (Pin 1)** is an **input** to the J-Link and should be connected to the target’s VCC for proper voltage level detection.
+- **Ground** connections are provided at multiple pins (2, 4, 6, 8, 10, 12, 14, 16, 18, 20) for a stable reference.
+- **JTAG signals** (TDI, TMS, TCK, TDO) are used for the standard JTAG interface, while **SWD** signals (SWDIO and SWCLK) are used for SWD mode, which is an alternative to JTAG and uses fewer pins.
+
+This pinout is compatible with most ARM Cortex microcontrollers and is standard across many JTAG/SWD programmers, including J-Link V6.  
+
+----------------------------
+
+On the **J-Link** programmer, **Pin 19** is indeed an **output pin** that provides a **5V output (VCC)** for powering the target device or for use as a reference voltage. 
+
+### J-Link Pin 19 Details:
+- **Pin 19**: **VCC Output (5V)**  
+  - **Description**: This pin can supply **5V** to the target device, which is useful for powering low-power microcontrollers or providing a reference voltage. 
+  - It can be connected to the VCC of the target device if the target's supply voltage is **5V**. If the target operates at a lower voltage (like **3.3V**), it's best to connect **Pin 1 (VTref)** to the target’s VCC instead and leave Pin 19 unconnected.
+  
+### Summary of J-Link 20-Pin Connector Pinout (Relevant Pins):
+| Pin Number | Signal Name | Description                          |
+|------------|-------------|--------------------------------------|
+| 1          | VTref      | Target reference voltage (Input)     |
+| 2          | GND        | Ground                               |
+| ...        | ...        | ...                                  |
+| 19         | VCC        | 5V Output (Power Supply)            |
+| 20         | GND        | Ground                               |
+
+### Important Notes:
+- **Pin 19** is used when you want the J-Link to supply power to the target device. 
+- Always verify the power requirements of your target device before connecting Pin 19 to ensure compatibility.
+- For devices that require different operating voltages (e.g., 1.8V or 3.3V), you would typically connect **Pin 1 (VTref)** to the target's VCC instead, ensuring the correct voltage levels for programming and debugging.
+
+-------------------
+
+When working with JTAG programming, especially with ARM microcontrollers, certain pins may require **pull-up resistors** to ensure stable communication. Here’s a breakdown of which JTAG pins generally need pull-ups and which typically do not.
+
+### Pins That May Need Pull-Up Resistors:
+1. **TMS (Test Mode Select)**: 
+   - **Pin 7** in JTAG.
+   - **Recommended**: A pull-up resistor is often used on this pin to ensure a stable HIGH signal when the line is idle. This helps in preventing spurious signals and ensures the correct operation of the JTAG state machine.
+
+2. **nTRST (Test Reset)**:
+   - **Pin 3** in JTAG.
+   - **Recommended**: A pull-up resistor is generally recommended. This line is often left floating in some designs, but it's safer to pull it high to avoid unintended resets, especially if your target board doesn't assert this line.
+
+### Pins That Typically Do Not Need Pull-Up Resistors:
+1. **TCK (Test Clock)**:
+   - **Pin 9** in JTAG.
+   - Typically, this pin does not require a pull-up resistor, as it is actively driven by the JTAG programmer during operation.
+
+2. **TDI (Test Data In)**:
+   - **Pin 5** in JTAG.
+   - This pin is generally driven by the programmer and does not need a pull-up.
+
+3. **TDO (Test Data Out)**:
+   - **Pin 13** in JTAG.
+   - This pin is an output from the target device and does not need a pull-up since it is actively driven by the target.
+
+4. **RESET**:
+   - **Pin 15** in JTAG.
+   - Pulling this pin up is usually not necessary. Instead, it can be connected directly to the reset circuitry of the microcontroller or left floating, depending on the design requirements.
+
+5. **RTCK (Return Test Clock)**:
+   - **Pin 11** in JTAG.
+   - This pin is typically optional and does not need a pull-up unless specific configurations require it.
+
+### Summary:
+- **Recommended Pull-Ups**: TMS (Pin 7), nTRST (Pin 3).
+- **No Pull-Ups Needed**: TCK (Pin 9), TDI (Pin 5), TDO (Pin 13), RESET (Pin 15), and RTCK (Pin 11).
+
+### General Advice:
+- The need for pull-up resistors can depend on the specific microcontroller and circuit design. It's always best to consult the **datasheet** or **reference manual** for the specific microcontroller you're using to determine the best practices for JTAG connections. 
+- Additionally, if you experience intermittent communication issues, adding pull-ups to TMS and nTRST can often help stabilize the connection.
+
+--------------------
+
+In JTAG programming, while some pins typically require pull-ups for stable operation, others have optional pull-up requirements based on the specific circuit design and target microcontroller. Here’s a breakdown of the JTAG pins for which pull-ups are **optional**:
+
+### JTAG Pins Where Pull-Up Resistors Are Optional:
+
+1. **nTRST (Test Reset)**:
+   - **Pin 3** in JTAG.
+   - **Optional Pull-Up**: While a pull-up is often recommended to prevent unintended resets, it is not strictly necessary if the application does not rely on this pin. If the target device does not use nTRST, it can be left floating.
+
+2. **RTCK (Return Test Clock)**:
+   - **Pin 11** in JTAG.
+   - **Optional Pull-Up**: This pin is not always required, especially in simple designs. If your application implements return clock functionality, a pull-up can be added, but it is generally not needed for basic JTAG operation.
+
+3. **TDO (Test Data Out)**:
+   - **Pin 13** in JTAG.
+   - **Optional Pull-Up**: While TDO is driven by the target, some designs may benefit from a pull-up to ensure it does not float when not actively driven, though this is not common practice.
+
+4. **RESET**:
+   - **Pin 15** in JTAG.
+   - **Optional Pull-Up**: Some designs may benefit from having a pull-up on the RESET pin, but it is often connected directly to the microcontroller's reset circuitry without one.
+
+### Summary of JTAG Pin Pull-Up Recommendations:
+- **Pull-Up Recommended**: TMS (Pin 7) - for stable operation.
+- **Pull-Up Optional**: 
+  - nTRST (Pin 3)
+  - RTCK (Pin 11)
+  - TDO (Pin 13) - if desired for stability.
+  - RESET (Pin 15) - if not used with active circuitry.
+
+### Final Note:
+The decision to include pull-up resistors can depend on the specific requirements of your circuit and the characteristics of the microcontroller you are using. It’s always best to refer to the microcontroller’s **datasheet** and **design guidelines** for specific recommendations related to JTAG and pin configurations.  
+
+------------------------
+
+
