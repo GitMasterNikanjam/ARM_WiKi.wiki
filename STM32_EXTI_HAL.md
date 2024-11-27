@@ -204,3 +204,244 @@ The **Enabled** checkbox in STM32CubeMX for NVIC determines whether the software
 
 --------------------
 
+To use a custom function when an **external interrupt** occurs on a specific pin in an STM32 project (configured using STM32CubeMX), follow these steps:
+
+---
+
+### 1. **Configure the External Interrupt in STM32CubeMX**
+1. Open **STM32CubeMX**.
+2. Go to the **Pinout & Configuration** tab.
+3. Assign the desired pin (e.g., PA0) to **GPIO_EXTIxx** (where `xx` corresponds to the EXTI line, such as EXTI0 for PA0).
+4. Enable the **NVIC** checkbox for the corresponding EXTI interrupt in the **Configuration** tab.
+5. Optionally, set the **Interrupt Priority** and **Sub-priority**.
+6. Generate the code by clicking **Generate Code**.
+
+---
+
+### 2. **Add Your Custom Function**
+1. Open the generated project in your IDE (e.g., STM32CubeIDE).
+2. Locate the interrupt handler in `stm32f4xx_it.c`. For example, if using EXTI0, look for the function:
+
+   ```c
+   void EXTI0_IRQHandler(void)
+   {
+       HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_0);
+   }
+   ```
+
+3. The `HAL_GPIO_EXTI_IRQHandler()` function calls the **weak** `HAL_GPIO_EXTI_Callback()` function. This is where you can place your custom logic.
+
+---
+
+### 3. **Override the HAL_GPIO_EXTI_Callback()**
+In your main `.c` file (e.g., `main.c`), implement the `HAL_GPIO_EXTI_Callback()` function:
+
+```c
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+    if (GPIO_Pin == GPIO_PIN_0) // Check the specific pin
+    {
+        // Call your custom function
+        MyCustomFunction();
+    }
+}
+```
+
+Replace `GPIO_PIN_0` with the pin number corresponding to your interrupt.
+
+---
+
+### 4. **Write Your Custom Function**
+Define your custom function, for example:
+
+```c
+void MyCustomFunction(void)
+{
+    // Custom logic here
+    HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0); // Example: Toggle an LED
+}
+```
+
+---
+
+### 5. **Verify NVIC Configuration**
+Ensure the NVIC is correctly configured to handle the EXTI interrupt. This is automatically done by STM32CubeMX, but you can verify the following code in `main.c` or `stm32f4xx_hal_msp.c`:
+
+```c
+HAL_NVIC_SetPriority(EXTI0_IRQn, 0, 0);
+HAL_NVIC_EnableIRQ(EXTI0_IRQn);
+```
+
+---
+
+### 6. **Compile and Test**
+1. Build the project and flash it to your STM32 microcontroller.
+2. Trigger the interrupt by applying the appropriate signal (e.g., toggling the pin to the configured edge—rising or falling).
+
+---
+
+### Key Points
+- The `HAL_GPIO_EXTI_Callback()` function is designed for user code and should be used to avoid modifying the interrupt handler directly.
+- Always check the `GPIO_Pin` argument in `HAL_GPIO_EXTI_Callback()` to ensure your logic applies to the correct pin.
+- Use debounce techniques or filters if your signal might have noise.
+
+This approach allows you to seamlessly integrate custom behavior for specific external interrupts while maintaining compatibility with the STM32 HAL framework.
+
+-----------------------------------------------
+
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>When an <strong>external interrupt</strong> occurs on an STM32 microcontroller, a series of hardware and software events are triggered to handle the interrupt. Here's a step-by-step breakdown of what happens:</p>
+<hr>
+<h3><strong>1. Hardware Level: Interrupt Detection</strong></h3>
+<ol>
+<li>
+<p><strong>Pin Event Detection:</strong></p>
+<ul>
+<li>The external signal (e.g., a rising edge, falling edge, or both) is detected on the GPIO pin configured as an external interrupt source.</li>
+</ul>
+</li>
+<li>
+<p><strong>EXTI Line Trigger:</strong></p>
+<ul>
+<li>The signal is routed to the corresponding <strong>EXTI line</strong> (e.g., EXTI0 for PA0).</li>
+<li>The EXTI hardware compares the signal with its configured trigger condition (rising, falling, or both).</li>
+<li>If the trigger condition matches, the EXTI line asserts an interrupt request (IRQ) to the <strong>Nested Vector Interrupt Controller (NVIC)</strong>.</li>
+</ul>
+</li>
+<li>
+<p><strong>NVIC Interrupt Request:</strong></p>
+<ul>
+<li>The NVIC receives the IRQ from the EXTI line and checks the interrupt's <strong>preemption priority</strong> and <strong>sub-priority</strong>.</li>
+<li>If the interrupt has the highest priority among pending interrupts, the NVIC:
+<ul>
+<li>Suspends the current code execution (if not in a critical section or higher-priority interrupt).</li>
+<li>Jumps to the interrupt vector table to execute the corresponding <strong>Interrupt Service Routine (ISR)</strong>.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3><strong>2. Software Level: Interrupt Handling</strong></h3>
+<ol>
+<li>
+<p><strong>Interrupt Handler Execution:</strong></p>
+<ul>
+<li>
+<p>The CPU jumps to the corresponding interrupt handler function, defined in the <strong>startup file</strong> (e.g., <code inline="">startup_stm32f407xx.s</code>).</p>
+</li>
+<li>
+<p>For example, for EXTI0 (PA0), the handler is:</p>
+<pre><code class="language-c">void EXTI0_IRQHandler(void)
+{
+    HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_0);
+}
+</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>HAL Function Handling:</strong></p>
+<ul>
+<li>
+<p>The <code inline="">HAL_GPIO_EXTI_IRQHandler()</code> function is called. It is part of the HAL library and performs generic EXTI interrupt processing.</p>
+</li>
+<li>
+<p>It determines which EXTI line triggered the interrupt and calls the user-defined <strong>callback function</strong>.</p>
+<pre><code class="language-c">void HAL_GPIO_EXTI_IRQHandler(uint16_t GPIO_Pin)
+{
+    if (__HAL_GPIO_EXTI_GET_IT(GPIO_Pin) != RESET)
+    {
+        __HAL_GPIO_EXTI_CLEAR_IT(GPIO_Pin); // Clear the interrupt flag
+        HAL_GPIO_EXTI_Callback(GPIO_Pin);  // Call user-defined callback
+    }
+}
+</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>User Callback Execution:</strong></p>
+<ul>
+<li>
+<p>The <strong>weak</strong> function <code inline="">HAL_GPIO_EXTI_Callback()</code> is called. This is where user-defined actions are implemented. For example:</p>
+<pre><code class="language-c">void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+    if (GPIO_Pin == GPIO_PIN_0)
+    {
+        MyCustomFunction(); // Custom user function
+    }
+}
+</code></pre>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>Custom Function Execution:</strong></p>
+<ul>
+<li>The user-defined function (e.g., <code inline="">MyCustomFunction()</code>) executes the desired application logic, such as toggling an LED, sending data, or initiating a response.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3><strong>3. Return to Normal Execution</strong></h3>
+<ol>
+<li><strong>Return from ISR:</strong>
+<ul>
+<li>Once the ISR completes, the CPU restores the previous context and resumes normal code execution where it was interrupted.</li>
+<li>If higher-priority interrupts are pending, the CPU may jump to their ISRs first.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3><strong>Summary of Function Execution Flow</strong></h3>
+<ol>
+<li><strong>Interrupt Triggered:</strong>
+<ul>
+<li>Hardware detects an external interrupt (e.g., EXTI0).</li>
+</ul>
+</li>
+<li><strong>NVIC Handler:</strong>
+<ul>
+<li>CPU jumps to <code inline="">EXTI0_IRQHandler()</code>.</li>
+</ul>
+</li>
+<li><strong>HAL Driver:</strong>
+<ul>
+<li><code inline="">HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_0)</code> is executed.</li>
+</ul>
+</li>
+<li><strong>Callback:</strong>
+<ul>
+<li><code inline="">HAL_GPIO_EXTI_Callback(GPIO_PIN_0)</code> is called by the HAL.</li>
+</ul>
+</li>
+<li><strong>Custom Logic:</strong>
+<ul>
+<li>User-defined function (e.g., <code inline="">MyCustomFunction()</code>) runs.</li>
+</ul>
+</li>
+<li><strong>Return:</strong>
+<ul>
+<li>Control returns to the interrupted program.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h3>Visual Representation of Flow:</h3>
+
+Level | Action | Code Example
+-- | -- | --
+Hardware | EXTI detects event, sends IRQ to NVIC | N/A
+NVIC | NVIC triggers interrupt handler | EXTI0_IRQHandler()
+HAL Function | Handles generic EXTI processing | HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_0)
+Callback | Calls user-defined callback | HAL_GPIO_EXTI_Callback(GPIO_PIN_0)
+Custom Code | Executes custom user logic | MyCustomFunction()
+
+
+<p>By following these steps, the system ensures that external interrupts are efficiently handled and the appropriate user-defined actions are executed.</p></body></html><!--EndFragment-->
+</body>
+</html>
+
+
